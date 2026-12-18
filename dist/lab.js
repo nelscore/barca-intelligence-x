@@ -37,7 +37,7 @@ const icons = [
   "M2 20h20M5 17V9m7 8V3m7 14v-5",
   "M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14q9 5 18 0V5M3 12q9 5 18 0",
 ];
-let L, S, P, years, league, pg;
+let FullSeason, L, S, P, years, league, pg;
 const state = {
   match: 2194,
   side: 1,
@@ -45,7 +45,8 @@ const state = {
   role: "MID",
   target: 8118,
   player: 5503,
-  minimum: 135,
+  cohort: "League",
+  minimum: 900,
   budget: 45,
   season: 2025,
   opp: "Real Madrid",
@@ -354,15 +355,17 @@ function squad() {
 }
 const credit = () =>
   '<a href="https://github.com/jfjelstul/worldcup">© 2023 Joshua C. Fjelstul, Ph.D.</a> · DOB subset linked to player IDs, ages derived · <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC BY-SA 4.0</a>';
-const fees = {},
-  token = (p) => p.id + "-" + p.team;
+const candidates = () => (st.cohort === "League" ? FullSeason.players : pool()),
+  references = () => candidates().filter((p) => p.team === club),
+  fees = {},
+  token = (p) => st.cohort + "-" + p.id + "-" + p.team;
 function shortlist(a) {
   let weights = {
     Balanced: [1, 1, 1, 1, 1],
     Creation: [2, 3, 2, 1, 1],
     Pressing: [1, 1, 1, 3, 2],
   }[st.focus];
-  return pool()
+  return candidates()
     .filter(
       (p) => p.role == a.role && p.team != club && p.minutes >= st.minimum,
     )
@@ -382,14 +385,15 @@ function shortlist(a) {
     .sort((a, b) => b.fit - a.fit);
 }
 function recruit() {
-  let targets = teamPool().filter((p) => p.role == st.role),
+  const complete = st.cohort === "League";
+  let targets = references().filter((p) => p.role == st.role),
     a = targets.find((x) => x.id == st.target) || targets[0];
   let all = shortlist(a),
     q = all.filter((p) =>
       (p.name + " " + p.team).toLowerCase().includes(st.search.toLowerCase()),
     );
   let b = q.find((p) => token(p) == st.pick) || q[0];
-  let other = teamPool()
+  let other = references()
     .filter((p) => p.role == st.slot)
     .sort((x, y) => y.minutes - x.minutes)[0];
   let pairs = [],
@@ -402,18 +406,34 @@ function recruit() {
   return (
     head(
       "Player Recruitment",
-      "Style similarity · Outfield players observed against Barcelona · Historical screening only",
+      complete
+        ? "2015/16 · 380 league games · 20 clubs · 308 external player–club profiles"
+        : "2019–21 · Opponents in 68 selected Barcelona games",
+      sel("cohort", [
+        ["League", "Full league · 2015/16"],
+        ["Sample", "Barça sample · 2019–21"],
+      ]),
     ) +
     card(
       "Reference profile",
       `<div class="control">Role ${sel("role", ["DEF", "MID", "FWD"])}${sel(
         "target",
         targets.map((p) => [p.id, p.name]),
-      )} Focus ${sel("focus", ["Balanced", "Creation", "Pressing"])} Min. minutes ${sel("minimum", [135, 180, 225, 270, 315, 360])}</div>` +
+      )} Focus ${sel("focus", ["Balanced", "Creation", "Pressing"])} Min. minutes ${sel("minimum", complete ? [900, 1350, 1800, 2250, 2700] : [135, 180, 225, 270, 315, 360])}</div>` +
         note(
-          "Candidates have at most a handful of games, all against the same opponent. Validate full-season film, injuries, contracts and availability before any recruitment decision.",
+          complete
+            ? "Ranks use 900+ minutes in the same role group. Check tactical context and repeat across seasons before acting. All budget inputs below are scenarios."
+            : "Candidates have at most a handful of games, all against the same opponent. Validate full-season film, injuries, contracts and availability before any recruitment decision.",
         ),
     ) +
+    (complete
+      ? full(
+          card(
+            "Disclosed transfers · summer 2016",
+            `<p>Compare two subsequent transactions from this cohort. These published terms are excluded from the scouting ranks and hypothetical fees.</p><p><a href="https://www.fcbarcelona.com/en/news/1063951/paco-alcacer-signs-for-fc-barcelona/amp">Paco Alcácer · Valencia</a> &nbsp; €30m fixed + up to €2m conditional &nbsp; · &nbsp; <a href="https://www.fcbarcelona.com/en/news/1064606/denis-suarez-barca-is-the-best-team-i-could-play-for">Denis Suárez · Villarreal</a> &nbsp; €3.25m buyback + €0.8m to Manchester City.</p><p>Combined 2016 commitments €34.05m before conditional fees · ${st.budget >= 34.05 ? "€" + fmt(st.budget - 34.05) + "m headroom" : "€" + fmt(34.05 - st.budget) + "m above budget"}. Excludes earlier acquisition costs, wages and agent fees. Source · FC Barcelona.</p>`,
+          ),
+        )
+      : "") +
     grid(
       card(
         "Ranked shortlist",
@@ -743,14 +763,14 @@ function methods() {
     ) +
     tiles([
       ["League results", "4,244", "Through 20 Sep 2026"],
-      ["Event games", 68, "Selected Barça games"],
-      ["Shots", S.counts.shots, "Provider xG"],
+      ["Tactical games", 68, "Plus 380 for scouting"],
+      ["Tactical shots", S.counts.shots, "Provider xG"],
       ["Players", S.counts.players, "Includes unused players"],
     ]) +
     grid(
       card(
         "Coverage and selection",
-        "<h3>Three windows, three questions</h3><p>League history covers 4,180 matches, including 418 Barcelona fixtures. A separate later sample adds 64 completed league fixtures. The event analysis uses 68 Barcelona games from two seasons, selected by provider availability. Messi appears in every one.</p><p>All features precede the match date. We fit through 2021/22 and 2022/23 in two validation folds and freeze coefficients after 2023/24. Team states update across dates. Retrospective results are unsuitable for live decisions.</p>" +
+        "<h3>Research windows</h3><p>League history covers 4,180 matches, including 418 Barcelona fixtures. A separate later sample adds 64 completed league fixtures. The event analysis uses 68 Barcelona games from two seasons, selected by provider availability. Messi appears in every one. Recruitment also includes all 380 matches in 2015/16 from StatsBomb, with 1,295,354 events and 9,168 shots. Each cohort has independent position ranks.</p><p>All features precede the match date. We fit through 2021/22 and 2022/23 in two validation folds and freeze coefficients after 2023/24. Team states update across dates. Retrospective results are unsuitable for live decisions.</p>" +
           note(
             "The most recent league observation is 20 Sep 2026. Event coverage ends 16 May 2021. No automatic live feed.",
           ),
@@ -818,6 +838,12 @@ function update(t) {
   ].includes(k)
     ? +t.value
     : t.value;
+  if (k === "cohort") {
+    st.minimum = st.cohort === "League" ? 900 : 135;
+    st.search = "";
+    st.target = null;
+    st.pick = null;
+  }
   if (k == "home" && st.home == st.away)
     st.away = P.find((x) => x.home == st.home).away;
   if (k == "role" && st.slot == st.role)
@@ -852,8 +878,10 @@ async function init() {
     if (!r.ok) throw Error(url);
     return r.json();
   };
-  [L, S, P, league] = await Promise.all(
-    ["lab.json", "scout.json", "pairs.json", "club.json"].map(get),
+  [FullSeason, L, S, P, league] = await Promise.all(
+    ["season15.json", "lab.json", "scout.json", "pairs.json", "club.json"].map(
+      get,
+    ),
   );
   years = [...new Set(league.map((r) => r.season))];
   if (location.hash && !paths.includes(location.hash.slice(1))) {
