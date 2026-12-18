@@ -1,0 +1,27 @@
+name: Docker acceptance
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          docker build -t bx:test .
+          docker run -d --rm -p 127.0.0.1:8000:8000 --name bx-test bx:test
+          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:8000/api/health
+          python - <<'PY'
+          import urllib.request as u,json
+          base="http://127.0.0.1:8000"
+          def get(path):return json.load(u.urlopen(base+path))
+          assert get("/api/health")["replays"]==824
+          assert len(get("/api/clubs"))==20
+          r=get("/api/predict?home=FC%20Barcelona&away=Real%20Madrid")
+          assert abs(sum(r[x] for x in "HDA")-1)<1e-9
+          assert u.urlopen(base).status==200
+          print("PASS Docker HTTP, prediction and dashboard")
+          PY
+          docker stop bx-test
