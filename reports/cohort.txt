@@ -1,0 +1,2 @@
+1295354 9168 320 Counter({('DEF', False): 124, ('MID', False): 104, ('FWD', False): 80, ('DEF', True): 5, ('MID', True): 4, ('FWD', True): 3})
+[(5598, 'Óscar Esau Duarte Gaitán'), (6402, 'Francisco Alcácer García'), (6609, 'Denis Suárez Fernández'), (10802, 'André Filipe Tavares Gomes')]

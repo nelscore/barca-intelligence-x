@@ -1,0 +1,4 @@
+PASS FastAPI 380 scenarios, replay, cuts and invalid requests
+PASS 4,244 results and 25 features, same-day and future score perturbation
+PASS probability metrics, decision policy, calibration counts, TreeSHAP summaries
+PASS all event scores, shot xG and expected points, external outfield pool

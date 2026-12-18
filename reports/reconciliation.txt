@@ -1,0 +1,3 @@
+v13 2280 25 380 0.989416290785643 0.42956188539904244
+Barca 228 490 152 495
+aligned fixtures 2280 score conflicts 0 date conflicts 0

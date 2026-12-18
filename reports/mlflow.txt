@@ -1,0 +1,14 @@
+2026/12/18 16:52:26 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/18 16:52:26 INFO mlflow.store.db.utils: Updating database tables
+2026/12/18 16:52:27 INFO mlflow.tracking.fluent: Experiment with name 'Barca-X' does not exist. Creating a new experiment.
+winner DC boost 1.75 {'venueGap': np.float64(0.39234449760765544), 'p': np.float64(0.0055841451271657645), 'ci': [np.float64(0.14364481324158476), np.float64(0.6410441819737261)], 'n': 11, 'teamR': np.float64(-0.11792726127868096), 'slope100': np.float64(-0.16117088176536784)}
+Prior 1.06438 1.0598 1.04704
+Elo 0.98152 0.97717 0.9345
+Logit 0.9805 0.9835 0.98244
+Logit1 0.98112 0.98452 0.98073
+Forest 0.98861 0.98101 0.99923
+XGB2 0.98808 0.96957 0.98485
+XGB3 0.99249 0.9702 0.99885
+Poisson 0.97981 0.9781 0.94644
+DC 0.97844 0.97807 0.95371
+MLflow 1 be5a9a4c25884fe4bfc973e6578382d6

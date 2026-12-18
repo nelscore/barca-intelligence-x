@@ -1,0 +1,11 @@
+{
+  "rows": 4180,
+  "missing": 0,
+  "duplicate": 0,
+  "clubs": 31,
+  "barca": 418,
+  "latest": "2026-05-24",
+  "sha256": "f2215b3af7f6890203a0c8db6d02b9d9bdfa08cf2d69a8379e136826e0ff3cdb",
+  "legacy_matrices": 12,
+  "scenarios": 38
+}

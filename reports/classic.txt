@@ -1,0 +1,10 @@
+WARNING:root:Locked DC -0.1, draw policy 1.45
+WARNING:root:new=30 through=2015-09-14 age_days=4113 sha256=df9af024a8d856e19980e36d7fce2dc6f634283511446652e743211dd05556d5
+WARNING:root:new=0 through=2015-09-14 age_days=4113 sha256=df9af024a8d856e19980e36d7fce2dc6f634283511446652e743211dd05556d5
+PASS SQL, CSV, JS, keys, schedule, legacy matrices, date isolation and 7600 predictions
+PASS staging repeat and correction guard, workbook cache and chart
+2025-08-14 380 80.5943 0.5215 0
+2025-12-31 209 92.2314 0.8759 0
+2026-02-28 126 90.0535 0.6155 0
+2026-04-30 50 95.7985 0.9983 0
+2026-05-24 0 94 1 0
