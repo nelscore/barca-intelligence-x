@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Barça Intelligence X • La Liga analytics</title>
+    <meta
+      name="description"
+      content="Explore 317 shots across 11 Clásicos, compare 11 seasons and test hypothetical matchups."
+    />
+    <link rel="icon" href="crest.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Barça Intelligence X | Interactive La Liga dashboard"
+    />
+    <meta
+      property="og:description"
+      content="Step through 317 shots from 11 Clásicos, compare 418 Barça fixtures and test 38 match scenarios."
+    />
+    <meta
+      property="og:image"
+      content="https://barca-intelligence-x-omm.refreshingdate256.chatgpt.site/barca-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="arena.css" />
+    <link rel="stylesheet" href="decision.css" />
+  </head>
+  <body><a href="./" style="position:fixed;bottom:6px;right:10px;z-index:99;background:#172650;color:white;padding:7px;border-radius:6px;font-size:12px">Return to X Lab</a>
+    <div class="mast">
+      <div class="frame">
+        <a class="brand" href="#centre"
+          ><img alt="" src="crest.svg" /><span
+            >BARÇA <em>INTELLIGENCE X</em></span
+          ></a
+        >
+        <nav aria-label="Navigation"></nav>
+        <div class="tools">
+          <button id="language"></button
+          ><button id="theme" aria-label="Theme">◐</button
+          ><a id="pdf" href="Barca-Case-Study.pdf" target="_blank"
+            >Case study ↗</a
+          ><button id="download">Export</button>
+        </div>
+      </div>
+    </div>
+    <main>
+      <div id="filters"></div>
+      <div id="out"></div>
+      <dialog id="details"></dialog>
+      <footer>
+        <a href="https://www.linkedin.com/in/nelsan-analyst/">Nelsan Meher ↗</a
+        >　 •　<img
+          src="sb.svg"
+          alt="StatsBomb"
+          width="19"
+          style="vertical-align: middle"
+        />
+        Independent portfolio project • Data through 24 May 2026 •
+        <a href="https://github.com/openfootball/football.json">OpenFootball</a>
+        and
+        <a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a
+        ><br />Photo of
+        <a href="https://commons.wikimedia.org/wiki/File:Lionel_Messi,_2011.jpg"
+          >Lionel Messi by Jeroen Bennink</a
+        >
+        · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> ·
+        Cropped and tinted in the browser. Club marks belong to FC Barcelona and
+        Real Madrid. Unofficial and unaffiliated.
+      </footer>
+    </main>
+    <dialog id="exports">
+      <button onclick="this.parentNode.close()" style="float: right">✕</button>
+      <h2>Export centre</h2>
+      <p>Download the project files and explore the full analysis.</p>
+      <a download href="Barca-Case-Study.pdf">Case study · PDF</a
+      ><a download href="barca_analysis.xlsx">Excel dashboard · XLSX</a
+      ><a download href="barca.csv">All 418 Barça fixtures · CSV</a
+      ><a href="queries.sql" download>51 PostgreSQL queries · SQL</a
+      ><a download href="calibration.csv">Probability calibration · CSV</a
+      ><a download href="management.xlsx">Management · XLSX</a
+      ><a download href="backtest.csv">Backtest · CSV</a
+      ><a download href="evaluation.json">Metrics · JSON</a
+      ><a href="review.pdf">Review · PDF</a>
+    </dialog>
+    <script src="data.js"></script>
+    <script src="events.js"></script>
+    <script src="views.js"></script>
+    <script src="app.js?v=3"></script>
+    <script src="scenarios.js"></script>
+    <script src="research.js"></script>
+    <script src="sim.js"></script>
+    <script src="decision.js"></script>
+    <script src="arena.js"></script>
+    <script src="german.js"></script>
+  </body>
+</html>
