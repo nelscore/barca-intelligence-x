@@ -206,7 +206,7 @@ for j, (title, src, axis, fil, vals) in enumerate(
             "Scores",
             "candidate",
             "window",
-            ["Log loss", "Brier score", "Macro F1"],
+            ["Log loss"],
         ),
     ],
     1,
