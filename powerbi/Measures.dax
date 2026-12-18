@@ -1,0 +1,8 @@
+// Import reports/teams.csv as Matches, each row represents one team in one game.
+// Create separate measures. Use a single team filter for club statistics.
+Points = SUM(Matches[points])
+PPG = DIVIDE([Points], COUNTROWS(Matches))
+Goal difference = SUM(Matches[gf])-SUM(Matches[ga])
+Clean sheet % = DIVIDE(CALCULATE(COUNTROWS(Matches),Matches[ga]=0), COUNTROWS(Matches))
+Previous points = VAR Y = SELECTEDVALUE(Matches[season]) RETURN IF(NOT ISBLANK(Y),CALCULATE([Points], Matches[season]=Y-1))
+Change = IF(NOT ISBLANK([Previous points]),[Points]-[Previous points])
