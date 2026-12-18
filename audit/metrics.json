@@ -1,0 +1,250 @@
+{
+  "model": "Logistic regression",
+  "validation": [
+    {
+      "model": "Prior baseline",
+      "accuracy": 0.4394736842105263,
+      "macro_f1": 0.20353443022547227,
+      "log_loss": 1.0745432640933614,
+      "brier": 0.6499056440443214
+    },
+    {
+      "model": "Logistic regression",
+      "accuracy": 0.55,
+      "macro_f1": 0.44484735629640343,
+      "log_loss": 0.9646396654309862,
+      "brier": 0.5770772097510917
+    },
+    {
+      "model": "Random forest",
+      "accuracy": 0.5263157894736842,
+      "macro_f1": 0.39234139333597123,
+      "log_loss": 0.9735098617529541,
+      "brier": 0.579786523879509
+    },
+    {
+      "model": "Histogram boosting",
+      "accuracy": 0.5210526315789473,
+      "macro_f1": 0.4463926071734801,
+      "log_loss": 1.0049820163351377,
+      "brier": 0.5967013207286457
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.5394736842105263,
+      "macro_f1": 0.4244644626839123,
+      "log_loss": 0.9713795226822926,
+      "brier": 0.5784810452744348
+    }
+  ],
+  "test": {
+    "accuracy": 0.5263157894736842,
+    "macro_f1": 0.42956188539904244,
+    "log_loss": 0.989416290785643,
+    "brier": 0.5893336537995335
+  },
+  "baseline_test": {
+    "accuracy": 0.44473684210526315,
+    "macro_f1": 0.20522161505768063,
+    "log_loss": 1.0714329331060197,
+    "brier": 0.6477883656509696
+  },
+  "confusion": [
+    [
+      59,
+      10,
+      45
+    ],
+    [
+      28,
+      7,
+      62
+    ],
+    [
+      25,
+      10,
+      134
+    ]
+  ],
+  "splits": {
+    "train": 1520,
+    "validation": 380,
+    "test": 380
+  },
+  "validation_start": "2023-08-11",
+  "test_start": "2024-08-15",
+  "features": [
+    "elo_diff",
+    "home_ppg5",
+    "away_ppg5",
+    "home_gf5",
+    "away_gf5",
+    "home_ga5",
+    "away_ga5",
+    "home_ppg10",
+    "away_ppg10",
+    "home_gd10",
+    "away_gd10",
+    "home_rest",
+    "away_rest",
+    "home_games",
+    "away_games",
+    "home_win5",
+    "away_win5",
+    "home_clean5",
+    "away_clean5",
+    "home_season_ppg",
+    "away_season_ppg",
+    "home_season_gd",
+    "away_season_gd",
+    "home_venue_ppg",
+    "away_venue_ppg"
+  ],
+  "source": "https://github.com/openfootball/football.json/blob/master/2019-20/es.1.json",
+  "sources": [
+    "https://github.com/openfootball/football.json/blob/master/2019-20/es.1.json",
+    "https://github.com/openfootball/football.json/blob/master/2020-21/es.1.json",
+    "https://github.com/openfootball/football.json/blob/master/2021-22/es.1.json",
+    "https://github.com/openfootball/football.json/blob/master/2022-23/es.1.json",
+    "https://github.com/openfootball/football.json/blob/master/2023-24/es.1.json",
+    "https://raw.githubusercontent.com/openfootball/espana/master/2024-25/1-liga.txt"
+  ],
+  "coverage": "2019-08-16 \u2013 2025-05-25",
+  "classes": [
+    "A",
+    "D",
+    "H"
+  ],
+  "split_ranges": {
+    "test": {
+      "first": "2024-08-15",
+      "last": "2025-05-25",
+      "count": 380
+    },
+    "train": {
+      "first": "2019-08-16",
+      "last": "2023-06-04",
+      "count": 1520
+    },
+    "validation": {
+      "first": "2023-08-11",
+      "last": "2024-05-26",
+      "count": 380
+    }
+  },
+  "season_counts": {
+    "2019-20": 380,
+    "2020-21": 380,
+    "2021-22": 380,
+    "2022-23": 380,
+    "2023-24": 380,
+    "2024-25": 380
+  },
+  "evaluation_note": "Retrospective final-season holdout; 2024/25 was seen in earlier prototype reviews, not a fresh prospective test.",
+  "shap": {
+    "model": "XGBoost challenger refitted on development data",
+    "space": "raw multiclass margins",
+    "features": [
+      {
+        "feature": "elo_diff",
+        "mean_abs_shap_logit": 0.23202857375144958
+      },
+      {
+        "feature": "home_gd10",
+        "mean_abs_shap_logit": 0.03356750309467316
+      },
+      {
+        "feature": "home_season_gd",
+        "mean_abs_shap_logit": 0.03065500408411026
+      },
+      {
+        "feature": "away_gf5",
+        "mean_abs_shap_logit": 0.030208226293325424
+      },
+      {
+        "feature": "home_ppg10",
+        "mean_abs_shap_logit": 0.023905323818325996
+      },
+      {
+        "feature": "away_season_gd",
+        "mean_abs_shap_logit": 0.022834958508610725
+      },
+      {
+        "feature": "away_gd10",
+        "mean_abs_shap_logit": 0.018996380269527435
+      },
+      {
+        "feature": "away_season_ppg",
+        "mean_abs_shap_logit": 0.01808721199631691
+      },
+      {
+        "feature": "home_season_ppg",
+        "mean_abs_shap_logit": 0.01795283332467079
+      },
+      {
+        "feature": "home_venue_ppg",
+        "mean_abs_shap_logit": 0.016211487352848053
+      },
+      {
+        "feature": "home_games",
+        "mean_abs_shap_logit": 0.014483067207038403
+      },
+      {
+        "feature": "away_venue_ppg",
+        "mean_abs_shap_logit": 0.013229448348283768
+      },
+      {
+        "feature": "home_ga5",
+        "mean_abs_shap_logit": 0.009844568558037281
+      },
+      {
+        "feature": "away_games",
+        "mean_abs_shap_logit": 0.00921670813113451
+      },
+      {
+        "feature": "away_ppg5",
+        "mean_abs_shap_logit": 0.008953527547419071
+      },
+      {
+        "feature": "home_ppg5",
+        "mean_abs_shap_logit": 0.008351628668606281
+      },
+      {
+        "feature": "away_rest",
+        "mean_abs_shap_logit": 0.007828029803931713
+      },
+      {
+        "feature": "away_ppg10",
+        "mean_abs_shap_logit": 0.005269656889140606
+      },
+      {
+        "feature": "home_rest",
+        "mean_abs_shap_logit": 0.0048948172479867935
+      },
+      {
+        "feature": "away_ga5",
+        "mean_abs_shap_logit": 0.0040118820033967495
+      },
+      {
+        "feature": "home_gf5",
+        "mean_abs_shap_logit": 0.0035563691053539515
+      },
+      {
+        "feature": "home_clean5",
+        "mean_abs_shap_logit": 0.002640686696395278
+      },
+      {
+        "feature": "home_win5",
+        "mean_abs_shap_logit": 0.0013605530839413404
+      },
+      {
+        "feature": "away_clean5",
+        "mean_abs_shap_logit": 0.0010655305813997984
+      },
+      {
+        "feature": "away_win5",
+        "mean_abs_shap_logit": 0.000256924337008968
+      }
+    ]
+  }
+}
