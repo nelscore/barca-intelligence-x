@@ -1,0 +1,28 @@
+EVALUATE
+VAR Checks = UNION(
+ROW("Check","Games","Actual",[Games],"Expected",418,"Tolerance",0.000001),
+ROW("Check","Points","Actual",[Points],"Expected",950,"Tolerance",0.000001),
+ROW("Check","Goals scored","Actual",[Goals scored],"Expected",1002,"Tolerance",0.000001),
+ROW("Check","Goals conceded","Actual",[Goals conceded],"Expected",384,"Tolerance",0.000001),
+ROW("Check","Goal margin","Actual",[Goal margin],"Expected",618,"Tolerance",0.000001),
+ROW("Check","PPG","Actual",[PPG],"Expected",2.272727272727273,"Tolerance",0.000001),
+ROW("Check","Victories","Actual",[Victories],"Expected",294,"Tolerance",0.000001),
+ROW("Check","Drawn","Actual",[Drawn],"Expected",68,"Tolerance",0.000001),
+ROW("Check","Defeats","Actual",[Defeats],"Expected",56,"Tolerance",0.000001),
+ROW("Check","Home","Actual",CALCULATE([Points],Club[ground]="Home"),"Expected",516,"Tolerance",0.000001),
+ROW("Check","Away","Actual",CALCULATE([Points],Club[ground]="Away"),"Expected",434,"Tolerance",0.000001),
+ROW("Check","Last season","Actual",CALCULATE([Points],Club[season]=2025),"Expected",94,"Tolerance",0.000001),
+ROW("Check","DC Log loss","Actual",CALCULATE([Log loss],Scores[candidate]="DC",Scores[window]="test"),"Expected",0.9780724568415813,"Tolerance",0.000001),
+ROW("Check","DC Brier score","Actual",CALCULATE([Brier score],Scores[candidate]="DC",Scores[window]="test"),"Expected",0.5795174723334638,"Tolerance",0.000001),
+ROW("Check","DC Macro F1","Actual",CALCULATE([Macro F1],Scores[candidate]="DC",Scores[window]="test"),"Expected",0.3938381588715664,"Tolerance",0.000001),
+ROW("Check","Elo Log loss","Actual",CALCULATE([Log loss],Scores[candidate]="Elo",Scores[window]="test"),"Expected",0.9771748892485059,"Tolerance",0.000001),
+ROW("Check","Elo Brier score","Actual",CALCULATE([Brier score],Scores[candidate]="Elo",Scores[window]="test"),"Expected",0.5782583535609735,"Tolerance",0.000001),
+ROW("Check","Elo Macro F1","Actual",CALCULATE([Macro F1],Scores[candidate]="Elo",Scores[window]="test"),"Expected",0.3894704383530519,"Tolerance",0.000001),
+ROW("Check","XGB2 Log loss","Actual",CALCULATE([Log loss],Scores[candidate]="XGB2",Scores[window]="test"),"Expected",0.9695666222813597,"Tolerance",0.000001),
+ROW("Check","XGB2 Brier score","Actual",CALCULATE([Brier score],Scores[candidate]="XGB2",Scores[window]="test"),"Expected",0.5750335379510475,"Tolerance",0.000001),
+ROW("Check","XGB2 Macro F1","Actual",CALCULATE([Macro F1],Scores[candidate]="XGB2",Scores[window]="test"),"Expected",0.40519312937716895,"Tolerance",0.000001),
+ROW("Check","Forest Log loss","Actual",CALCULATE([Log loss],Scores[candidate]="Forest",Scores[window]="test"),"Expected",0.9810079093267835,"Tolerance",0.000001),
+ROW("Check","Forest Brier score","Actual",CALCULATE([Brier score],Scores[candidate]="Forest",Scores[window]="test"),"Expected",0.583135927261917,"Tolerance",0.000001),
+ROW("Check","Forest Macro F1","Actual",CALCULATE([Macro F1],Scores[candidate]="Forest",Scores[window]="test"),"Expected",0.4273650910413605,"Tolerance",0.000001))
+RETURN ADDCOLUMNS(Checks,"Result",IF(NOT ISBLANK([Actual]) && ABS([Actual]-[Expected]) <= [Tolerance],"PASS","FAIL"))
+ORDER BY [Check]
