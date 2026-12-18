@@ -1,0 +1,20 @@
+name: Stage OpenFootball results
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * 2'
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl --fail --retry 2 --location https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json -o input.json
+      - run: python pipelines/ingest.py input.json 2026
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-only
+          path: |
+            input.json
+            incoming.db

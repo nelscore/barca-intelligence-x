@@ -1,0 +1,51 @@
+name: Football research CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: python pipelines/build.py && python pipelines/workbook.py
+      - run: python tests/verify.py && node tests/sim.cjs
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/ui.py
+      - run: python audit/reconcile.py && python pipelines/lab.py && python pipelines/scenarios.py
+      - run: python tests/platform_check.py && python tests/screens.py
+      - run: python edge/build.py /tmp/bx.mjs && node tests/edge.mjs /tmp/bx.mjs
+      - run: |
+          docker build -t bx:test .
+          docker run --rm -d -p 127.0.0.1:8000:8000 --name bx-test bx:test
+          trap 'docker logs bx-test 2>&1 || true' ERR
+          curl --retry 15 --retry-delay 2 --retry-all-errors --max-time 5 --fail http://127.0.0.1:8000/api/health
+          docker stop bx-test
+  events:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci_only
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 'psycopg[binary]==3.3.10'
+      - run: python pipelines/pull.py
+      - run: python pipelines/fullseason.py
+      - run: python pipelines/football.py && python pipelines/football.py
+        env:
+          DATABASE_URL: postgresql://postgres:ci_only@127.0.0.1:5432/postgres
